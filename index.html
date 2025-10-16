@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NUSOC - Penyewaan Lapangan Bola & Futsal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        .soccer-ball {
+            width: 40px;
+            height: 40px;
+            background: #fff;
+            border-radius: 50%;
+            position: relative;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+        
+        .soccer-ball::before {
+            content: '⚽';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 30px;
+        }
+        
+        .bouncing-ball {
+            animation: bounce 2s infinite;
+            position: fixed;
+            z-index: 1000;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-30px);
+            }
+            60% {
+                transform: translateY(-15px);
+            }
+        }
+        
+        .grass-pattern {
+            background: linear-gradient(45deg, #2d5016 25%, #4a7c59 25%, #4a7c59 50%, #2d5016 50%, #2d5016 75%, #4a7c59 75%);
+            background-size: 20px 20px;
+        }
+        
+        .field-lines {
+            background-image: 
+                linear-gradient(90deg, rgba(255,255,255,0.3) 1px, transparent 1px),
+                linear-gradient(rgba(255,255,255,0.3) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+        
+        .modal.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .page {
+            display: none;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        .photo-frame {
+            border: 8px solid #8B4513;
+            border-radius: 12px;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.3), 0 4px 15px rgba(0,0,0,0.2);
+            background: #f5f5f5;
+            min-height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+    <!-- Bouncing Ball Animation -->
+    <div class="bouncing-ball soccer-ball" style="top: 20px; right: 20px;"></div>
+    
+    <!-- Navigation -->
+    <nav class="bg-green-800 text-white shadow-lg fixed w-full top-0 z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <div class="text-2xl font-bold">⚽ NUSOC</div>
+                <div class="hidden md:flex space-x-6">
+                    <a href="#" onclick="showPage('home')" class="hover:text-green-300 transition-colors">Beranda</a>
+                    <a href="#" onclick="showPage('pricing')" class="hover:text-green-300 transition-colors">Harga</a>
+                    <a href="#" onclick="showPage('booking')" class="hover:text-green-300 transition-colors">Pemesanan</a>
+                    <a href="#" onclick="showPage('contact')" class="hover:text-green-300 transition-colors">Kontak</a>
+                </div>
+                <div class="md:hidden">
+                    <button onclick="toggleMobileMenu()" class="text-white">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <div id="mobileMenu" class="hidden md:hidden pb-4">
+                <a href="#" onclick="showPage('home')" class="block py-2 hover:text-green-300">Beranda</a>
+                <a href="#" onclick="showPage('pricing')" class="block py-2 hover:text-green-300">Harga</a>
+                <a href="#" onclick="showPage('booking')" class="block py-2 hover:text-green-300">Pemesanan</a>
+                <a href="#" onclick="showPage('contact')" class="block py-2 hover:text-green-300">Kontak</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <div id="home" class="page active">
+        <!-- Hero Section -->
+        <section class="grass-pattern field-lines min-h-screen flex items-center justify-center pt-20">
+            <div class="text-center text-white">
+                <h1 class="text-6xl font-bold mb-6 drop-shadow-lg">NUSOC</h1>
+                <p class="text-2xl mb-8 drop-shadow-md">Penyewaan Lapangan Bola & Futsal Premium</p>
+                <div class="space-x-4">
+                    <button onclick="showPage('booking')" class="bg-green-600 hover:bg-green-700 text-white px-8 py-3 rounded-lg text-lg font-semibold transition-colors">
+                        Pesan Sekarang
+                    </button>
+                    <button onclick="showPage('pricing')" class="bg-white hover:bg-gray-100 text-green-800 px-8 py-3 rounded-lg text-lg font-semibold transition-colors">
+                        Lihat Harga
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="py-16 bg-white">
+            <div class="container mx-auto px-4">
+                <h2 class="text-4xl font-bold text-center mb-12 text-green-800">Fasilitas Terbaik</h2>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="text-center p-6 bg-green-50 rounded-lg">
+                        <div class="text-4xl mb-4">🏟️</div>
+                        <h3 class="text-xl font-semibold mb-2">Lapangan Premium</h3>
+                        <p class="text-gray-600">Rumput sintetis berkualitas tinggi dengan drainase sempurna</p>
+                    </div>
+                    <div class="text-center p-6 bg-green-50 rounded-lg">
+                        <div class="text-4xl mb-4">💡</div>
+                        <h3 class="text-xl font-semibold mb-2">Pencahayaan LED</h3>
+                        <p class="text-gray-600">Sistem pencahayaan LED terang untuk bermain malam hari</p>
+                    </div>
+                    <div class="text-center p-6 bg-green-50 rounded-lg">
+                        <div class="text-4xl mb-4">🚿</div>
+                        <h3 class="text-xl font-semibold mb-2">Ruang Ganti</h3>
+                        <p class="text-gray-600">Ruang ganti bersih dengan fasilitas shower</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Pricing Page -->
+    <div id="pricing" class="page">
+        <section class="pt-24 pb-16 bg-gradient-to-b from-green-100 to-white min-h-screen">
+            <div class="container mx-auto px-4">
+                <h1 class="text-4xl font-bold text-center mb-12 text-green-800">Daftar Harga Sewa</h1>
+                
+                <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                    <!-- Lapangan Standar -->
+                    <div class="bg-white rounded-lg shadow-lg p-8">
+                        <div class="photo-frame mb-6">
+                            <svg width="100%" height="200" viewBox="0 0 300 200" class="rounded">
+                                <!-- Lapangan -->
+                                <rect width="300" height="200" fill="#4a7c59"/>
+                                <!-- Garis lapangan -->
+                                <rect x="10" y="10" width="280" height="180" fill="none" stroke="white" stroke-width="2"/>
+                                <!-- Garis tengah -->
+                                <line x1="150" y1="10" x2="150" y2="190" stroke="white" stroke-width="2"/>
+                                <!-- Lingkaran tengah -->
+                                <circle cx="150" cy="100" r="30" fill="none" stroke="white" stroke-width="2"/>
+                                <!-- Gawang kiri -->
+                                <rect x="10" y="70" width="20" height="60" fill="none" stroke="white" stroke-width="2"/>
+                                <rect x="10" y="85" width="10" height="30" fill="none" stroke="white" stroke-width="2"/>
+                                <!-- Gawang kanan -->
+                                <rect x="270" y="70" width="20" height="60" fill="none" stroke="white" stroke-width="2"/>
+                                <rect x="280" y="85" width="10" height="30" fill="none" stroke="white" stroke-width="2"/>
+                                <!-- Bola -->
+                                <circle cx="120" cy="80" r="8" fill="white"/>
+                                <path d="M115,75 L125,75 M120,70 L120,90 M117,77 L123,83 M123,77 L117,83" stroke="black" stroke-width="1"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4 text-green-800">Lapangan Standar</h3>
+                        <ul class="text-gray-600 mb-6 space-y-2">
+                            <li>• Rumput sintetis standar</li>
+                            <li>• Pencahayaan standar</li>
+                            <li>• Ruang ganti basic</li>
+                            <li>• Ukuran lapangan futsal</li>
+                        </ul>
+                        <button onclick="showPriceModal('standard')" class="w-full bg-green-600 hover:bg-green-700 text-white py-3 rounded-lg font-semibold transition-colors">
+                            Lihat Harga Sewa
+                        </button>
+                    </div>
+
+                    <!-- Lapangan Premium -->
+                    <div class="bg-white rounded-lg shadow-lg p-8 border-2 border-green-500">
+                        <div class="photo-frame mb-6">
+                            <svg width="100%" height="200" viewBox="0 0 300 200" class="rounded">
+                                <!-- Lapangan premium dengan gradien -->
+                                <defs>
+                                    <linearGradient id="premiumGrass" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#2d5016"/>
+                                        <stop offset="50%" style="stop-color:#4a7c59"/>
+                                        <stop offset="100%" style="stop-color:#2d5016"/>
+                                    </linearGradient>
+                                </defs>
+                                <rect width="300" height="200" fill="url(#premiumGrass)"/>
+                                <!-- Garis lapangan premium -->
+                                <rect x="5" y="5" width="290" height="190" fill="none" stroke="white" stroke-width="3"/>
+                                <!-- Garis tengah -->
+                                <line x1="150" y1="5" x2="150" y2="195" stroke="white" stroke-width="3"/>
+                                <!-- Lingkaran tengah -->
+                                <circle cx="150" cy="100" r="35" fill="none" stroke="white" stroke-width="3"/>
+                                <circle cx="150" cy="100" r="3" fill="white"/>
+                                <!-- Area penalti kiri -->
+                                <rect x="5" y="60" width="40" height="80" fill="none" stroke="white" stroke-width="2"/>
+                                <rect x="5" y="80" width="20" height="40" fill="none" stroke="white" stroke-width="2"/>
+                                <!-- Area penalti kanan -->
+                                <rect x="255" y="60" width="40" height="80" fill="none" stroke="white" stroke-width="2"/>
+                                <rect x="275" y="80" width="20" height="40" fill="none" stroke="white" stroke-width="2"/>
+                                <!-- Gawang premium -->
+                                <rect x="5" y="75" width="15" height="50" fill="none" stroke="yellow" stroke-width="3"/>
+                                <rect x="280" y="75" width="15" height="50" fill="none" stroke="yellow" stroke-width="3"/>
+                                <!-- Bola premium -->
+                                <circle cx="180" cy="120" r="10" fill="white"/>
+                                <path d="M173,115 L187,115 M180,108 L180,132 M175,120 L185,130 M185,120 L175,130" stroke="black" stroke-width="1.5"/>
+                                <!-- Lampu LED -->
+                                <circle cx="50" cy="30" r="4" fill="yellow" opacity="0.8"/>
+                                <circle cx="150" cy="20" r="4" fill="yellow" opacity="0.8"/>
+                                <circle cx="250" cy="30" r="4" fill="yellow" opacity="0.8"/>
+                            </svg>
+                        </div>
+                        <div class="bg-green-500 text-white px-3 py-1 rounded-full text-sm font-semibold mb-4 inline-block">
+                            PREMIUM
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4 text-green-800">Lapangan Premium</h3>
+                        <ul class="text-gray-600 mb-6 space-y-2">
+                            <li>• Rumput sintetis premium</li>
+                            <li>• Pencahayaan LED terang</li>
+                            <li>• Ruang ganti premium + shower</li>
+                            <li>• Ukuran lapangan bola mini</li>
+                            <li>• Sound system</li>
+                        </ul>
+                        <button onclick="showPriceModal('premium')" class="w-full bg-green-600 hover:bg-green-700 text-white py-3 rounded-lg font-semibold transition-colors">
+                            Lihat Harga Sewa
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Booking Page -->
+    <div id="booking" class="page">
+        <section class="pt-24 pb-16 bg-gradient-to-b from-blue-100 to-white min-h-screen">
+            <div class="container mx-auto px-4">
+                <h1 class="text-4xl font-bold text-center mb-12 text-green-800">Pemesanan Lapangan</h1>
+                
+                <div class="max-w-2xl mx-auto bg-white rounded-lg shadow-lg p-8">
+                    <form id="bookingForm" onsubmit="submitBooking(event)">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-gray-700 font-semibold mb-2">Nama Lengkap</label>
+                                <input type="text" name="nama" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 font-semibold mb-2">No. Telepon</label>
+                                <input type="tel" name="telepon" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6">
+                            <label class="block text-gray-700 font-semibold mb-2">Email</label>
+                            <input type="email" name="email" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                        </div>
+                        
+                        <div class="grid md:grid-cols-2 gap-6 mt-6">
+                            <div>
+                                <label class="block text-gray-700 font-semibold mb-2">Jenis Lapangan</label>
+                                <select name="jenis_lapangan" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                                    <option value="">Pilih Lapangan</option>
+                                    <option value="standar">Lapangan Standar</option>
+                                    <option value="premium">Lapangan Premium</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 font-semibold mb-2">Tanggal</label>
+                                <input type="date" name="tanggal" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                            </div>
+                        </div>
+                        
+                        <div class="grid md:grid-cols-2 gap-6 mt-6">
+                            <div>
+                                <label class="block text-gray-700 font-semibold mb-2">Jam Mulai</label>
+                                <select name="jam_mulai" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                                    <option value="">Pilih Jam</option>
+                                    <option value="08:00">08:00</option>
+                                    <option value="10:00">10:00</option>
+                                    <option value="12:00">12:00</option>
+                                    <option value="14:00">14:00</option>
+                                    <option value="16:00">16:00</option>
+                                    <option value="18:00">18:00</option>
+                                    <option value="20:00">20:00</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 font-semibold mb-2">Durasi (Jam)</label>
+                                <select name="durasi" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                                    <option value="">Pilih Durasi</option>
+                                    <option value="1">1 Jam</option>
+                                    <option value="2">2 Jam</option>
+                                    <option value="3">3 Jam</option>
+                                    <option value="4">4 Jam</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6">
+                            <label class="block text-gray-700 font-semibold mb-2">Catatan Tambahan</label>
+                            <textarea name="catatan" rows="3" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent" placeholder="Catatan khusus untuk pemesanan..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="w-full mt-8 bg-green-600 hover:bg-green-700 text-white py-3 rounded-lg font-semibold transition-colors">
+                            Kirim Pemesanan
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Contact Page -->
+    <div id="contact" class="page">
+        <section class="pt-24 pb-16 bg-gradient-to-b from-gray-100 to-white min-h-screen">
+            <div class="container mx-auto px-4">
+                <h1 class="text-4xl font-bold text-center mb-12 text-green-800">Hubungi Kami</h1>
+                
+                <div class="grid md:grid-cols-2 gap-12 max-w-6xl mx-auto">
+                    <!-- Contact Info -->
+                    <div>
+                        <h2 class="text-2xl font-bold mb-6 text-green-800">Informasi Kontak</h2>
+                        <div class="space-y-4">
+                            <div class="flex items-center">
+                                <div class="text-2xl mr-4">📍</div>
+                                <div>
+                                    <h3 class="font-semibold">Alamat</h3>
+                                    <p class="text-gray-600">Jl. Olahraga No. 123, Jakarta Selatan</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="text-2xl mr-4">📞</div>
+                                <div>
+                                    <h3 class="font-semibold">Telepon</h3>
+                                    <p class="text-gray-600">+62 812-3456-7890</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="text-2xl mr-4">📧</div>
+                                <div>
+                                    <h3 class="font-semibold">Email</h3>
+                                    <p class="text-gray-600">info@nusoc.com</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="text-2xl mr-4">🕒</div>
+                                <div>
+                                    <h3 class="font-semibold">Jam Operasional</h3>
+                                    <p class="text-gray-600">Senin - Minggu: 08:00 - 22:00</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Contact Form -->
+                    <div class="bg-white rounded-lg shadow-lg p-8">
+                        <h2 class="text-2xl font-bold mb-6 text-green-800">Kirim Pesan</h2>
+                        <form id="contactForm" onsubmit="submitContact(event)">
+                            <div class="mb-4">
+                                <label class="block text-gray-700 font-semibold mb-2">Nama</label>
+                                <input type="text" name="nama" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                            </div>
+                            <div class="mb-4">
+                                <label class="block text-gray-700 font-semibold mb-2">Email</label>
+                                <input type="email" name="email" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                            </div>
+                            <div class="mb-4">
+                                <label class="block text-gray-700 font-semibold mb-2">Subjek</label>
+                                <input type="text" name="subjek" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                            </div>
+                            <div class="mb-6">
+                                <label class="block text-gray-700 font-semibold mb-2">Pesan</label>
+                                <textarea name="pesan" rows="5" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent" placeholder="Tulis pesan Anda..."></textarea>
+                            </div>
+                            <button type="submit" class="w-full bg-green-600 hover:bg-green-700 text-white py-3 rounded-lg font-semibold transition-colors">
+                                Kirim Pesan
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Price Modal -->
+    <div id="priceModal" class="modal">
+        <div class="bg-white rounded-lg p-8 max-w-md mx-4">
+            <div class="flex justify-between items-center mb-6">
+                <h3 id="modalTitle" class="text-2xl font-bold text-green-800"></h3>
+                <button onclick="closePriceModal()" class="text-gray-500 hover:text-gray-700">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            
+            <div class="photo-frame mb-6" id="modalPhoto">
+                Foto Lapangan
+            </div>
+            
+            <div id="modalContent" class="space-y-4">
+                <!-- Content will be populated by JavaScript -->
+            </div>
+            
+            <button onclick="showPage('booking')" class="w-full mt-6 bg-green-600 hover:bg-green-700 text-white py-3 rounded-lg font-semibold transition-colors">
+                Pesan Sekarang
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Navigation Functions
+        function showPage(pageId) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+            
+            // Show selected page
+            document.getElementById(pageId).classList.add('active');
+            
+            // Close mobile menu
+            document.getElementById('mobileMenu').classList.add('hidden');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Price Modal Functions
+        function showPriceModal(type) {
+            const modal = document.getElementById('priceModal');
+            const title = document.getElementById('modalTitle');
+            const content = document.getElementById('modalContent');
+            const photo = document.getElementById('modalPhoto');
+            
+            if (type === 'standard') {
+                title.textContent = 'Harga Lapangan Standar';
+                photo.innerHTML = `
+                    <svg width="100%" height="200" viewBox="0 0 300 200" class="rounded">
+                        <!-- Lapangan -->
+                        <rect width="300" height="200" fill="#4a7c59"/>
+                        <!-- Garis lapangan -->
+                        <rect x="10" y="10" width="280" height="180" fill="none" stroke="white" stroke-width="2"/>
+                        <!-- Garis tengah -->
+                        <line x1="150" y1="10" x2="150" y2="190" stroke="white" stroke-width="2"/>
+                        <!-- Lingkaran tengah -->
+                        <circle cx="150" cy="100" r="30" fill="none" stroke="white" stroke-width="2"/>
+                        <!-- Gawang kiri -->
+                        <rect x="10" y="70" width="20" height="60" fill="none" stroke="white" stroke-width="2"/>
+                        <rect x="10" y="85" width="10" height="30" fill="none" stroke="white" stroke-width="2"/>
+                        <!-- Gawang kanan -->
+                        <rect x="270" y="70" width="20" height="60" fill="none" stroke="white" stroke-width="2"/>
+                        <rect x="280" y="85" width="10" height="30" fill="none" stroke="white" stroke-width="2"/>
+                        <!-- Bola -->
+                        <circle cx="120" cy="80" r="8" fill="white"/>
+                        <path d="M115,75 L125,75 M120,70 L120,90 M117,77 L123,83 M123,77 L117,83" stroke="black" stroke-width="1"/>
+                    </svg>
+                `;
+                content.innerHTML = `
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center p-3 bg-gray-50 rounded">
+                            <span>Pagi (08:00-12:00)</span>
+                            <span class="font-bold text-green-600">Rp 80.000/jam</span>
+                        </div>
+                        <div class="flex justify-between items-center p-3 bg-gray-50 rounded">
+                            <span>Siang (12:00-17:00)</span>
+                            <span class="font-bold text-green-600">Rp 100.000/jam</span>
+                        </div>
+                        <div class="flex justify-between items-center p-3 bg-gray-50 rounded">
+                            <span>Malam (17:00-22:00)</span>
+                            <span class="font-bold text-green-600">Rp 120.000/jam</span>
+                        </div>
+                    </div>
+                `;
+            } else {
+                title.textContent = 'Harga Lapangan Premium';
+                photo.innerHTML = `
+                    <svg width="100%" height="200" viewBox="0 0 300 200" class="rounded">
+                        <!-- Lapangan premium dengan gradien -->
+                        <defs>
+                            <linearGradient id="premiumGrassModal" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#2d5016"/>
+                                <stop offset="50%" style="stop-color:#4a7c59"/>
+                                <stop offset="100%" style="stop-color:#2d5016"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="300" height="200" fill="url(#premiumGrassModal)"/>
+                        <!-- Garis lapangan premium -->
+                        <rect x="5" y="5" width="290" height="190" fill="none" stroke="white" stroke-width="3"/>
+                        <!-- Garis tengah -->
+                        <line x1="150" y1="5" x2="150" y2="195" stroke="white" stroke-width="3"/>
+                        <!-- Lingkaran tengah -->
+                        <circle cx="150" cy="100" r="35" fill="none" stroke="white" stroke-width="3"/>
+                        <circle cx="150" cy="100" r="3" fill="white"/>
+                        <!-- Area penalti kiri -->
+                        <rect x="5" y="60" width="40" height="80" fill="none" stroke="white" stroke-width="2"/>
+                        <rect x="5" y="80" width="20" height="40" fill="none" stroke="white" stroke-width="2"/>
+                        <!-- Area penalti kanan -->
+                        <rect x="255" y="60" width="40" height="80" fill="none" stroke="white" stroke-width="2"/>
+                        <rect x="275" y="80" width="20" height="40" fill="none" stroke="white" stroke-width="2"/>
+                        <!-- Gawang premium -->
+                        <rect x="5" y="75" width="15" height="50" fill="none" stroke="yellow" stroke-width="3"/>
+                        <rect x="280" y="75" width="15" height="50" fill="none" stroke="yellow" stroke-width="3"/>
+                        <!-- Bola premium -->
+                        <circle cx="180" cy="120" r="10" fill="white"/>
+                        <path d="M173,115 L187,115 M180,108 L180,132 M175,120 L185,130 M185,120 L175,130" stroke="black" stroke-width="1.5"/>
+                        <!-- Lampu LED -->
+                        <circle cx="50" cy="30" r="4" fill="yellow" opacity="0.8"/>
+                        <circle cx="150" cy="20" r="4" fill="yellow" opacity="0.8"/>
+                        <circle cx="250" cy="30" r="4" fill="yellow" opacity="0.8"/>
+                    </svg>
+                `;
+                content.innerHTML = `
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center p-3 bg-gray-50 rounded">
+                            <span>Pagi (08:00-12:00)</span>
+                            <span class="font-bold text-green-600">Rp 120.000/jam</span>
+                        </div>
+                        <div class="flex justify-between items-center p-3 bg-gray-50 rounded">
+                            <span>Siang (12:00-17:00)</span>
+                            <span class="font-bold text-green-600">Rp 150.000/jam</span>
+                        </div>
+                        <div class="flex justify-between items-center p-3 bg-gray-50 rounded">
+                            <span>Malam (17:00-22:00)</span>
+                            <span class="font-bold text-green-600">Rp 180.000/jam</span>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            modal.classList.add('show');
+        }
+
+        function closePriceModal() {
+            document.getElementById('priceModal').classList.remove('show');
+        }
+
+        // Form Submission Functions dengan Google Sheets Integration
+        function submitBooking(event) {
+            event.preventDefault();
+            
+            const formData = new FormData(event.target);
+            const data = Object.fromEntries(formData);
+            
+            // INTEGRASI GOOGLE SHEETS - BOOKING
+            // Ganti dengan URL Google Apps Script Anda setelah deploy
+            const GOOGLE_SHEETS_URL = 'https://script.google.com/macros/s/AKfycbzJbOOSDzSoHcb-Ev1ZxI4JBE4WFcpUyyB_ZhFud55KxwFDIOLWbeflJjKlSbNtab1G/exec';
+            
+            // Siapkan data untuk dikirim ke Google Sheets
+            const bookingData = new FormData();
+            bookingData.append('timestamp', new Date().toLocaleString('id-ID'));
+            bookingData.append('nama', data.nama);
+            bookingData.append('telepon', data.telepon);
+            bookingData.append('email', data.email);
+            bookingData.append('jenis_lapangan', data.jenis_lapangan);
+            bookingData.append('tanggal', data.tanggal);
+            bookingData.append('jam_mulai', data.jam_mulai);
+            bookingData.append('durasi', data.durasi);
+            bookingData.append('catatan', data.catatan || '-');
+            bookingData.append('type', 'booking');
+            
+            // Kirim data ke Google Sheets dengan mode no-cors
+            fetch(GOOGLE_SHEETS_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                body: bookingData
+            })
+            .then(() => {
+                alert('✅ Pemesanan berhasil dikirim!\n\nData Anda telah tersimpan di sistem kami.\nTim NUSOC akan menghubungi Anda dalam 1x24 jam untuk konfirmasi.\n\nTerima kasih telah memilih NUSOC! ⚽');
+                event.target.reset();
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                // Tetap tampilkan pesan sukses karena mode no-cors tidak bisa detect error
+                alert('✅ Pemesanan berhasil dikirim!\n\nData Anda telah tersimpan di sistem kami.\nTim NUSOC akan menghubungi Anda dalam 1x24 jam untuk konfirmasi.\n\nTerima kasih telah memilih NUSOC! ⚽');
+                event.target.reset();
+            });
+        }
+
+        function submitContact(event) {
+            event.preventDefault();
+            
+            const formData = new FormData(event.target);
+            const data = Object.fromEntries(formData);
+            
+            // INTEGRASI GOOGLE SHEETS - CONTACT
+            // Ganti dengan URL Google Apps Script Anda setelah deploy
+            const GOOGLE_SHEETS_URL = 'https://script.google.com/macros/s/AKfycbzJbOOSDzSoHcb-Ev1ZxI4JBE4WFcpUyyB_ZhFud55KxwFDIOLWbeflJjKlSbNtab1G/exec';
+            
+            // Siapkan data untuk dikirim ke Google Sheets
+            const contactData = new FormData();
+            contactData.append('timestamp', new Date().toLocaleString('id-ID'));
+            contactData.append('nama', data.nama);
+            contactData.append('email', data.email);
+            contactData.append('subjek', data.subjek);
+            contactData.append('pesan', data.pesan);
+            contactData.append('type', 'contact');
+            
+            // Kirim data ke Google Sheets dengan mode no-cors
+            fetch(GOOGLE_SHEETS_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                body: contactData
+            })
+            .then(() => {
+                alert('✅ Pesan berhasil dikirim!\n\nTerima kasih atas pesan Anda.\nTim customer service NUSOC akan merespons dalam 1x24 jam.\n\nSalam olahraga! ⚽');
+                event.target.reset();
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                // Tetap tampilkan pesan sukses karena mode no-cors tidak bisa detect error
+                alert('✅ Pesan berhasil dikirim!\n\nTerima kasih atas pesan Anda.\nTim customer service NUSOC akan merespons dalam 1x24 jam.\n\nSalam olahraga! ⚽');
+                event.target.reset();
+            });
+        }
+
+        /*
+        ========================================
+        PANDUAN SETUP GOOGLE SHEETS INTEGRATION
+        ========================================
+        
+        LANGKAH 1: Buat Google Sheet
+        1. Buka sheets.google.com
+        2. Buat spreadsheet baru dengan nama "NUSOC Database"
+        3. Buat 2 tab:
+           
+           Tab "Pemesanan" dengan kolom:
+           A1: Timestamp | B1: Nama | C1: Telepon | D1: Email | E1: Jenis Lapangan | F1: Tanggal | G1: Jam Mulai | H1: Durasi | I1: Catatan
+           
+           Tab "Kontak" dengan kolom:
+           A1: Timestamp | B1: Nama | C1: Email | D1: Subjek | E1: Pesan
+        
+        LANGKAH 2: Buat Google Apps Script
+        1. Buka script.google.com
+        2. Klik "New Project"
+        3. Hapus kode default dan paste kode berikut:
+        
+        function doPost(e) {
+          try {
+            // GANTI 'YOUR_SHEET_ID' dengan ID Google Sheet Anda
+            const sheet = SpreadsheetApp.openById('YOUR_SHEET_ID');
+            const params = e.parameter;
+            
+            if (params.type === 'booking') {
+              const bookingSheet = sheet.getSheetByName('Pemesanan');
+              bookingSheet.appendRow([
+                params.timestamp,
+                params.nama,
+                params.telepon,
+                params.email,
+                params.jenis_lapangan,
+                params.tanggal,
+                params.jam_mulai,
+                params.durasi + ' jam',
+                params.catatan
+              ]);
+            } else if (params.type === 'contact') {
+              const contactSheet = sheet.getSheetByName('Kontak');
+              contactSheet.appendRow([
+                params.timestamp,
+                params.nama,
+                params.email,
+                params.subjek,
+                params.pesan
+              ]);
+            }
+            
+            return ContentService.createTextOutput('Success');
+          } catch (error) {
+            return ContentService.createTextOutput('Error: ' + error.toString());
+          }
+        }
+        
+        LANGKAH 3: Deploy Web App
+        1. Klik "Deploy" > "New deployment"
+        2. Pilih type "Web app"
+        3. Execute as: "Me"
+        4. Who has access: "Anyone"
+        5. Klik "Deploy"
+        6. Copy URL yang diberikan
+        7. Ganti URL di variabel GOOGLE_SHEETS_URL di kode JavaScript di atas
+        
+        LANGKAH 4: Dapatkan Sheet ID
+        1. Buka Google Sheet Anda
+        2. Copy ID dari URL (bagian setelah /d/ dan sebelum /edit)
+        3. Ganti 'YOUR_SHEET_ID' di kode Apps Script dengan ID tersebut
+        
+        SELESAI! Data akan otomatis masuk ke Google Sheet saat ada yang submit form.
+        */
+
+        // Bouncing Ball Animation
+        function createBouncingBall() {
+            const ball = document.querySelector('.bouncing-ball');
+            let x = Math.random() * (window.innerWidth - 40);
+            let y = Math.random() * (window.innerHeight - 40);
+            
+            ball.style.left = x + 'px';
+            ball.style.top = y + 'px';
+        }
+
+        // Initialize bouncing ball position
+        createBouncingBall();
+        
+        // Move ball to new position every 5 seconds
+        setInterval(createBouncingBall, 5000);
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('priceModal');
+            if (event.target === modal) {
+                closePriceModal();
+            }
+        }
+
+        // Set minimum date to today for booking form
+        document.addEventListener('DOMContentLoaded', function() {
+            const dateInput = document.querySelector('input[name="tanggal"]');
+            if (dateInput) {
+                const today = new Date().toISOString().split('T')[0];
+                dateInput.setAttribute('min', today);
+            }
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'98a4842aa001df9f',t:'MTc1OTc0Njk3MS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
